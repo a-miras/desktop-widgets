@@ -1,6 +1,28 @@
 # Desktop Widgets for Windows
 
-Mac-style widgets that sit right on your desktop wallpaper, behind your other windows:
+**Windows has no way to put live widgets on your desktop the way a Mac does, so this free app adds them: small, good-looking widgets that sit on your wallpaper behind your other windows.**
+
+- 🧩 17 widgets, including Spotify, weather, calendar, news, notes, to-do and system monitor
+- 🪶 Light: a 4 MB installer that uses the web engine already built into Windows
+- 🔄 Updates itself, with signed updates so nobody can slip in a fake one
+- 🔒 Private: no accounts or tracking, and your logins and notes are stored encrypted on your PC
+- 🖱️ Drag widgets anywhere, switch each one on or off, and start them with Windows
+- 💸 Free and open source, and it costs nothing to run
+
+## Quick start
+
+Paste this into **PowerShell** (Start menu → type `PowerShell` → Enter). It downloads the latest installer from this repo's Releases page and opens it:
+
+```powershell
+$asset = (Invoke-RestMethod https://api.github.com/repos/a-miras/desktop-widgets/releases/latest).assets | Where-Object name -like '*_x64-setup.exe' | Select-Object -First 1
+$file = Join-Path $env:TEMP $asset.name
+Invoke-WebRequest $asset.browser_download_url -OutFile $file -UseBasicParsing
+Start-Process $file
+```
+
+Click **Next → Install → Finish**. The widgets appear on the right side of your desktop and Settings opens. Prefer clicking? Download the `_x64-setup.exe` file from the **[latest release](https://github.com/a-miras/desktop-widgets/releases/latest)** instead (full steps in [Part 1](#part-1-install-the-app-about-1-minute)).
+
+## All the widgets
 
 - 🎵 **Spotify**: the song that's playing, album art, a progress bar, and play/pause, next and back buttons
 - ⛅ **Weather**: the temperature now plus a 6-day forecast (from Open-Meteo, free, no account)
