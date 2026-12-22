@@ -37,6 +37,9 @@ jobs:
       - name: Install the Tauri command line tool
         run: npm ci
 
+      - name: Test the page code
+        run: npm test
+
       - name: Run the tests
         run: cargo test --locked --manifest-path src-tauri/Cargo.toml
 
