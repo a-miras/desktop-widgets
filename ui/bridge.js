@@ -8,10 +8,14 @@
 
   // Photos are files on this computer. Pages can only show them through Tauri's
   // "asset" links, so turn file paths into those links here.
+  // Always returns a copy: Tauri gives the same event object to every listener on a page,
+  // so changing it in place would convert the paths once per listener and break the links.
   const fix = (s) => {
-    if (s && Array.isArray(s.photos)) s.photos = s.photos.map((p) => T.core.convertFileSrc(p));
-    if (s && s.settings) fix(s.settings);
-    return s;
+    if (!s) return s;
+    const out = { ...s };
+    if (Array.isArray(s.photos)) out.photos = s.photos.map((p) => T.core.convertFileSrc(p));
+    if (s.settings) out.settings = fix(s.settings);
+    return out;
   };
   const on = (name, map = (x) => x) => (cb) => { listen(name, (e) => cb(map(e.payload))); };
   const kind = () => document.body && document.body.dataset.kind;
@@ -59,7 +63,7 @@
     getRates: () => invoke('get_rates'),
     getNotion: () => invoke('get_notion'),
     notionSetDone: (id, done) => invoke('notion_set_done', { id, done }),
-    notionConnect: (token, link) => invoke('notion_connect', { token, link }).then((r) => (r.settings && fix(r.settings), r)),
+    notionConnect: (token, link) => invoke('notion_connect', { token, link }).then(fix),
     notionDisconnect: () => invoke('notion_disconnect').then(fix),
 
     checkUpdate: () => invoke('check_update'),
